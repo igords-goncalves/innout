@@ -1,0 +1,33 @@
+# Dependências de pacotes
+node_modules
+vendor
+
+# Arquivos de configuração sensíveis
+.env
+env.ini
+
+# Cache e temporários
+*.log
+*.tmp
+*.swp
+*.bak
+__pycache__/
+
+# Diretórios de controle de versão
+.git
+.gitignore
+
+# Arquivos do sistema
+.DS_Store
+Thumbs.db
+
+# Outros arquivos que não devem ir para a imagem
+public/assets/css/fonts/*.ttf
+public/assets/css/fonts/*.otf
+
+# Docker e Compose
+Dockerfile
+docker-compose.yml
+
+# Configuração local
+*.local

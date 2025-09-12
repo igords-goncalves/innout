@@ -1,0 +1,4 @@
+env.ini
+vendor
+.env
+.env.local
