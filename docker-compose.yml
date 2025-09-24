@@ -5,7 +5,7 @@ services:
     ports:
       - "8000:80"
     volumes:
-      - .:/var/www/html
+      - .:/var/www/html:cached
     depends_on:
       - db
     networks:
@@ -16,9 +16,9 @@ services:
     container_name: postegres-db
     restart: always
     environment:
-      POSTGRES_USER: postegres
-      POSTGRES_PASSWORD: postegres
-      POSTGRES_DB: innout
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
     ports:
       - "5432:5432"
     volumes:
