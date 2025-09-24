@@ -1,0 +1,17 @@
+{
+    "name": "innout/app",
+    "description": "A app to manage employers worktime",
+    "license": "MIT",
+    "autoload": {
+        "psr-4": {
+            "Innout\\App\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "Igor Gonçalves",
+            "email": "igordossantos38@gmail.com"
+        }
+    ],
+    "require": {}
+}
