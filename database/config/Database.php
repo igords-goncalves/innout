@@ -2,6 +2,8 @@
 
 class Database
 {
+    private static $pdo = null;
+
     public static function getConnection()
     {
         $realPath = realpath(dirname(__FILE__) . '/../../env.ini');
@@ -26,7 +28,7 @@ class Database
                 PDO::ATTR_EMULATE_PREPARES => false,
             ];
 
-            return new PDO(
+            self::$pdo = new PDO(
                 $dsn,
                 $env['POSTGRES_USER'],
                 $env['POSTGRES_PASSWORD'],
@@ -37,5 +39,12 @@ class Database
         {
             throw new Exception("Could not connect to database " . $e->getMessage());
         }
+
+        return self::$pdo;
+    }
+
+    public static function closeConnection()
+    {
+        unset(self::$pdo);
     }
 }
